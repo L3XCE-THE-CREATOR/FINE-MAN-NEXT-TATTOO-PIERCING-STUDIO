@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fine Man Next Tattoo &amp; Piercing Studio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== GRAIN / NOISE OVERLAY ===== -->
+    <div id="grain-overlay" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <filter id="grainFilter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.25 0" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grainFilter)" />
+        </svg>
+    </div>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <button class="mobile-close" id="mobile-close-btn" aria-label="Close menu">✕</button>
+        <nav class="flex flex-col items-center gap-3">
+            <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
+            <a href="#services" class="mobile-nav-link">Services</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#reviews" class="mobile-nav-link">Reviews</a>
+            <a href="#faq" class="mobile-nav-link">FAQ</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <a href="tel:09039631557" class="btn-primary mt-4 text-base">Book Now</a>
+        </nav>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="navbar fixed top-0 left-0 w-full z-50 px-4 md:px-8 py-3 md:py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Left: Brand -->
+            <a href="#" class="flex items-center gap-2 no-underline">
+                <span class="font-bebas text-xl md:text-2xl text-white tracking-widest">FINE MAN NEXT</span>
+                <span class="w-2 h-2 rounded-full bg-[#cc2222]"></span>
+            </a>
+
+            <!-- Center: Links (desktop) -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Book Now + Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="tel:09039631557" class="btn-primary hidden md:inline-flex text-xs py-2 px-5">Book Now</a>
+                <button id="hamburger-btn" class="md:hidden text-white text-2xl leading-none focus:outline-none" aria-label="Open menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section id="hero" class="relative min-h-screen flex items-center px-4 md:px-8 pt-28 pb-16 overflow-hidden">
+            <!-- Atmospheric red glow -->
+            <div class="red-glow glow-1"></div>
+            <div class="red-glow glow-2"></div>
+
+            <div class="max-w-7xl mx-auto w-full relative z-10">
+                <!-- Rating Eyebrow -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <span class="eyebrow">RATING 4.9 ★ (235 REVIEWS) — PORT HARCOURT, NG</span>
+                    <span class="hidden sm:inline-block w-px h-4 bg-[#1f1f1f]"></span>
+                    <span class="text-xs text-[#a1a1aa] uppercase tracking-[0.12em]">Open 24/7</span>
+                </div>
+
+                <!-- Glitch H1 -->
+                <h1 class="glitch-wrapper">
+                    <span class="glitch-text text-5xl sm:text-7xl md:text-8xl lg:text-9xl" data-text="FINE MAN NEXT">
+                        FINE MAN NEXT
+                    </span>
+                </h1>
+                <h2 class="font-bebas text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#f0ede8] tracking-widest mt-1">
+                    TATTOO &amp; PIERCING STUDIO
+                </h2>
+
+                <!-- Subtext -->
+                <p class="hero-subtext max-w-xl mt-4">
+                    Custom Tattoos · Body Piercing · Fine Line · Realism · Open 24/7
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap gap-3 mt-6">
+                    <a href="tel:09039631557" class="btn-primary">Book a Session</a>
+                    <a href="https://maps.google.com/maps?q=RXPR+FG+Port+Harcourt" target="_blank" rel="noopener noreferrer" class="btn-secondary">Get Directions</a>
+                </div>
+
+                <!-- Address Banner -->
+                <div class="address-banner mt-6">
+                    <span class="dot"></span>
+                    Located in Amazing Light Plaza, 110 Rumuola Rd, Obiakpo, Port Harcourt
+                </div>
+
+                <!-- Quick stat -->
+                <div class="flex items-center gap-6 mt-8 text-xs text-[#a1a1aa] uppercase tracking-[0.08em]">
+                    <span>★ 4.9 / 5.0</span>
+                    <span class="w-px h-4 bg-[#1f1f1f]"></span>
+                    <span>235 Reviews</span>
+                    <span class="w-px h-4 bg-[#1f1f1f]"></span>
+                    <span>24 Hours</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PORTFOLIO TICKER ===== -->
+        <section id="portfolio" class="py-12 md:py-16 px-4 md:px-8 border-t border-[#1f1f1f]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="eyebrow">WORK &amp; PORTFOLIO</span>
+                    <span class="w-12 h-px bg-[#cc2222] opacity-40"></span>
+                </div>
+            </div>
+
+            <!-- Row 1: Left-scrolling -->
+            <div class="ticker-container">
+                <div class="ticker-track" id="ticker-row-1">
+                    <!-- Items injected by JS -->
+                </div>
+            </div>
+
+            <!-- Row 2: Right-scrolling (reverse) -->
+            <div class="ticker-container mt-4">
+                <div class="ticker-track reverse" id="ticker-row-2">
+                    <!-- Items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES ===== -->
+        <section id="services" class="py-16 md:py-24 px-4 md:px-8 border-t border-[#1f1f1f]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="eyebrow">WHAT WE DO</span>
+                    <span class="w-12 h-px bg-[#cc2222] opacity-40"></span>
+                </div>
+                <h2 class="section-title">Premium <span class="red">Services</span></h2>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <!-- Service 1 -->
+                    <div class="service-card card-hover-border">
+                        <span class="service-number">01</span>
+                        <h3 class="font-bebas text-2xl text-white tracking-wide">Tattoo Design &amp; Custom Ink</h3>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed mt-2">
+                            Precision fine line, blackwork, portraits, and custom client concepts. Every piece is a unique collaboration.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card card-hover-border">
+                        <span class="service-number">02</span>
+                        <h3 class="font-bebas text-2xl text-white tracking-wide">Body Piercing</h3>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed mt-2">
+                            Clean, professional body piercings with top-tier aftercare guidance. Safety and style in every piercing.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card card-hover-border">
+                        <span class="service-number">03</span>
+                        <h3 class="font-bebas text-2xl text-white tracking-wide">24/7 Availability &amp; Walk-Ins</h3>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed mt-2">
+                            Open 24 hours to accommodate your schedule and immediate ink dynamic. Walk-ins always welcome.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT / THE PROCESS ===== -->
+        <section id="about" class="py-16 md:py-24 px-4 md:px-8 border-t border-[#1f1f1f]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="eyebrow">THE PROCESS</span>
+                    <span class="w-12 h-px bg-[#cc2222] opacity-40"></span>
+                </div>
+                <h2 class="section-title">How It <span class="red">Works</span></h2>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 mt-10">
+                    <!-- Left: Process steps -->
+                    <div>
+                        <div class="process-step">
+                            <span class="step-num">01</span>
+                            <div class="step-content">
+                                <h4>Consultation &amp; Design</h4>
+                                <p>We discuss placement, style, and draft your custom piece. Your vision, our expertise.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <span class="step-num">02</span>
+                            <div class="step-content">
+                                <h4>Booking &amp; Prep</h4>
+                                <p>Seamless appointment setup or 24/7 walk-in availability. We make it easy to get started.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <span class="step-num">03</span>
+                            <div class="step-content">
+                                <h4>The Session</h4>
+                                <p>Relax in a clean, hygienic environment while our master artists work their magic.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <span class="step-num">04</span>
+                            <div class="step-content">
+                                <h4>Aftercare</h4>
+                                <p>Complete guide provided to ensure fast, flawless healing. We're with you every step.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Studio vibe / image placeholder -->
+                    <div class="bg-[#0f0f0f] border border-[#1f1f1f] rounded-2xl p-6 md:p-8 flex flex-col items-center justify-center text-center min-h-[300px] relative overflow-hidden">
+                        <div class="red-glow absolute -top-1/2 -left-1/2 w-full h-full opacity-20"></div>
+                        <div class="relative z-10">
+                            <span class="text-6xl mb-4 block">⚡</span>
+                            <h3 class="font-bebas text-2xl text-white tracking-wide">Art Etched for Life</h3>
+                            <p class="text-[#a1a1aa] text-sm max-w-xs mx-auto mt-2">
+                                Fine Man Next — where precision meets passion in every line.
+                            </p>
+                            <div class="flex items-center justify-center gap-2 mt-4 text-xs text-[#a1a1aa]">
+                                <span class="w-2 h-2 rounded-full bg-[#cc2222]"></span>
+                                <span>Open 24 Hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== REVIEWS ===== -->
+        <section id="reviews" class="py-16 md:py-24 px-4 md:px-8 border-t border-[#1f1f1f]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="eyebrow">REAL REVIEWS</span>
+                    <span class="w-12 h-px bg-[#cc2222] opacity-40"></span>
+                </div>
+                <h2 class="section-title">What Clients <span class="red">Say</span></h2>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="font-bold text-white text-sm">Charles Ogueri</span>
+                            <span class="stars text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed">
+                            “Each tattoo tells a story, so beautiful and passionate… The creativity, eye for detail and improvisation skills are off the charts! It was a seamless, warm, professional and best experience.”
+                        </p>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="font-bold text-white text-sm">Nwoke Ngozi</span>
+                            <span class="stars text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed">
+                            “Very very professional, good customer service. I recommend 100%.”
+                        </p>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="font-bold text-white text-sm">Emmy Pablo</span>
+                            <span class="stars text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-[#a1a1aa] text-sm leading-relaxed">
+                            “They are trusted and their service is awesome I bet you will not regret it just go and give them a try.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ ===== -->
+        <section id="faq" class="py-16 md:py-24 px-4 md:px-8 border-t border-[#1f1f1f]">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="eyebrow">KNOW BEFORE YOU GO</span>
+                    <span class="w-12 h-px bg-[#cc2222] opacity-40"></span>
+                </div>
+                <h2 class="section-title">Frequently Asked <span class="red">Questions</span></h2>
+
+                <div class="mt-10 bg-[#0a0a0a] border border-[#1f1f1f] rounded-2xl p-4 md:p-6">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item open">
+                        <button class="faq-question" aria-expanded="true">
+                            <span>Where are you located?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            We are located in Amazing Light Plaza, Close to the Flyover, 110 Rumuola Rd, Obiakpo, Port Harcourt.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What are your working hours?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            We are open 24 hours a day, 7 days a week!
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How can I reach or book an appointment?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            You can call or message us directly at <strong class="text-white">0903 963 1557</strong> or visit the studio anytime.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do I need to prepare before getting a tattoo?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            Eat well, stay hydrated, avoid alcohol prior to your session, and wear comfortable clothing that grants easy access to the tattoo area.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA SECTION ===== -->
+        <section id="contact" class="relative py-16 md:py-24 px-4 md:px-8 border-t border-[#1f1f1f] overflow-hidden">
+            <div class="red-glow glow-cta"></div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <span class="eyebrow">READY TO GET INKED?</span>
+                <h2 class="section-title text-3xl md:text-5xl mt-2">Book Your Next <span class="red">Piece Today.</span></h2>
+                <p class="text-[#a1a1aa] text-sm md:text-base mt-4 max-w-xl mx-auto">
+                    Open 24 Hours · Call 0903 963 1557 or Visit Amazing Light Plaza, Rumuola Rd
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mt-6">
+                    <a href="tel:09039631557" class="btn-primary text-base">Call 0903 963 1557 Now</a>
+                    <a href="https://maps.google.com/maps?q=RXPR+FG+Port+Harcourt" target="_blank" rel="noopener noreferrer" class="btn-secondary">Get Directions</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer px-4 md:px-8 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 md:gap-12">
+            <!-- Col 1 -->
+            <div>
+                <span class="font-bebas text-2xl text-white tracking-widest">FINE MAN NEXT</span>
+                <p class="text-[#a1a1aa] text-sm mt-2 max-w-xs">
+                    Art Etched for Life. 4.9 ★ Rated Studio.
+                </p>
+                <div class="flex items-center gap-2 mt-3">
+                    <span class="text-xs text-[#a1a1aa]">★★★★★</span>
+                    <span class="text-xs text-[#a1a1aa]">4.9 / 5.0</span>
+                </div>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div>
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="space-y-1.5">
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Location</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Contact -->
+            <div>
+                <h4 class="footer-heading">Contact &amp; Visit</h4>
+                <address class="not-italic text-[#a1a1aa] text-sm space-y-1.5">
+                    <p>110 Rumuola Rd, Obiakpo, Port Harcourt</p>
+                    <p>Open 24 Hours · 7 days</p>
+                    <p><a href="tel:09039631557" class="text-[#f0ede8] hover:text-[#cc2222]">0903 963 1557</a></p>
+                </address>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-[#1f1f1f] flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-[#a1a1aa]">
+            <span>© 2026 Fine Man Next Tattoo and Piercing Studio. All Rights Reserved.</span>
+            <span>18+ ONLY</span>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
